@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 리스트</title>
+</head>
+<body>
+    <h1>회원 리스트</h1>
+    <table border="1" cellspacing="0" cellpadding="0">
+        <tr>
+            <th>ID</th>
+            <th>회원이름</th>
+            <th>이메일</th>
+        </tr>
+        <tr th:each="user:${userList}">
+            <td th:text="${user.id}"></td>
+            <td th:text="${user.username}"></td>
+            <td th:text="${user.email}"></td>
+        </tr>
+    </table>
+    <a th:href="@{/users/new}">새 회원정보 추가</a>
+</body>
+</html>
